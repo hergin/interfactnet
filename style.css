@@ -859,6 +859,61 @@ section.trust-band {
   margin-top: 2px;
   color: var(--signal-green);
 }
+/* --- Proven in the Field --- */
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.weather-shot {
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+.weather-shot:hover { border-color: rgba(232, 93, 44, 0.3); }
+.weather-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+}
+.weather-shot figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.weather-shot strong {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.weather-shot span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.weather-note {
+  margin-top: 28px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  text-wrap: balance;
+}
+.weather-note span { display: block; }
+.weather-note span:first-child {
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
 .hero-assurances {
   list-style: none;
   display: flex;
@@ -1094,6 +1149,7 @@ section.trust-band {
 
 /* --- Responsive --- */
 @media (max-width: 1024px) {
+  .weather-grid { grid-template-columns: repeat(2, 1fr); }
   .nav-links { gap: 20px; }
   .problem-grid { grid-template-columns: 1fr; gap: 40px; }
   .feature-grid { grid-template-columns: 1fr 1fr; }
@@ -1141,6 +1197,22 @@ section.trust-band {
   .benefits-grid { grid-template-columns: 1fr; }
   .pledge-grid { grid-template-columns: 1fr; grid-template-rows: none; }
   .pledge { display: block; padding: 28px 24px; }
+  /* Weather frames become a sideways swipe strip on phones */
+  .weather-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -24px;
+    padding: 0 24px 8px;
+    scroll-padding: 0 24px;
+    scrollbar-width: none;
+  }
+  .weather-grid::-webkit-scrollbar { display: none; }
+  .weather-shot { scroll-snap-align: start; }
+  .weather-shot figcaption { flex-direction: column; align-items: flex-start; gap: 2px; }
   .oxie-wrap { --oxie-width: 44px; --oxie-tail: 13px; }
   /* Slightly tighter hero on phones so the badge list clears Oxie's corner */
   .hero-assurances { margin-bottom: 24px; }
