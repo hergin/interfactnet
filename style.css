@@ -1158,7 +1158,7 @@ section.trust-band {
 }
 
 /* Six nav links plus the CTA no longer fit beside the logo below ~900px */
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .nav-links { display: none; }
   .nav-hamburger { display: flex; }
 }

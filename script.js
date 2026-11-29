@@ -109,13 +109,13 @@
   counters.forEach(function (c) { counterObserver.observe(c); });
 
   // --- Active nav link highlight on scroll ---
-  var sections = document.querySelectorAll('section[id]');
+  var sections = document.querySelectorAll('section[id], [data-nav-section][id]');
   var navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
 
   function highlightNav() {
     var scrollY = window.scrollY + 120;
     sections.forEach(function (section) {
-      var top = section.offsetTop;
+      var top = section.getBoundingClientRect().top + window.scrollY;
       var height = section.offsetHeight;
       var id = section.getAttribute('id');
       if (scrollY >= top && scrollY < top + height) {
