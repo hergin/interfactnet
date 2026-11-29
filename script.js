@@ -140,10 +140,21 @@
     if (typeof gtag === 'function') gtag('event', name);
   }
 
+  var resetTimer = null;
+
   function setStep(next) {
     step = next;
+    clearTimeout(resetTimer);
     bubble.classList.toggle('is-open', step > 0);
-    bubble.classList.toggle('is-step-2', step === 2);
+    if (step === 0) {
+      // Keep the current message while the bubble fades out, then reset it,
+      // so closing from step 2 never flashes the first message.
+      resetTimer = setTimeout(function () {
+        bubble.classList.remove('is-step-2');
+      }, 300);
+    } else {
+      bubble.classList.toggle('is-step-2', step === 2);
+    }
     bubble.setAttribute('aria-hidden', step > 0 ? 'false' : 'true');
     oxie.setAttribute('aria-expanded', step > 0 ? 'true' : 'false');
   }
