@@ -1168,7 +1168,7 @@ section.trust-band {
   .nav-links { display: none; }
   .nav-hamburger { display: flex; }
   .hero h1 { font-size: 2.5rem; }
-  .hero .container { padding-top: 40px; padding-bottom: 40px; }
+  .hero .container { padding-top: 24px; padding-bottom: 40px; }
   .hero-bg::after { display: none; }
   .feature-grid { grid-template-columns: 1fr; }
   .feature-grid.feature-grid--3 { grid-template-columns: 1fr; }
@@ -1215,9 +1215,9 @@ section.trust-band {
   .weather-shot figcaption { flex-direction: column; align-items: flex-start; gap: 2px; }
   .oxie-wrap { --oxie-width: 44px; --oxie-tail: 13px; }
   /* Slightly tighter hero on phones so the badge list clears Oxie's corner */
-  .hero-assurances { margin-bottom: 24px; }
-  .hero-actions { margin-bottom: 28px; }
-  .hero-badges { gap: 8px; }
+  .hero-assurances { margin-bottom: 20px; }
+  .hero-actions { margin-bottom: 24px; }
+  .hero-badges { gap: 6px; }
   .oxie-bubble { left: 8px; }
   .track-divider { padding: 32px 0; }
   .track-divider-inner { height: 56px; }
