@@ -1209,6 +1209,17 @@ section.trust-band {
     padding: 0 24px 8px;
     scroll-padding: 0 24px;
     scrollbar-width: none;
+    /* Sideways only: vertical swipes over the strip scroll the page, and a
+       swipe past either end doesn't trigger the browser's back gesture */
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+  }
+  /* Cards hidden off to the side can't fade in on scroll, and their offset
+     made the strip taller than its box; show them as they are */
+  .weather-grid .weather-shot.fade-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
   .weather-grid::-webkit-scrollbar { display: none; }
   .weather-shot { scroll-snap-align: start; }
