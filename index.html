@@ -53,6 +53,112 @@
   }
   </script>
 
+  <!-- FAQ structured data: keep in sync with the FAQ section -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why not just get this information from the railroad?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Railroads generally don't share train schedules or blockage records with the public. InterFact gives your city its own independent, timestamped record of what actually happens at your crossings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does InterFact need the railroad's permission?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. We install on the city's right-of-way, not on railroad property, so no railroad permission is needed. InterFact never connects to railroad signals, gates, or any other railroad equipment. The camera simply watches the crossing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is InterFact a railroad safety system?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It doesn't control trains, gates, or signals, and it doesn't replace them. It watches the crossing and reports whether it is blocked or clear."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the crossing need gates, lights, or power?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The cameras are solar-powered and work at any crossing: gated, lit, or unmarked. No city power or wiring is needed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does installation take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Days, not months. Start with a single crossing and add more as your city needs them."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who owns and maintains the cameras?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We do. InterFact owns, installs, and maintains every camera, so your city never has to buy or service hardware. In rare cases such as theft, vandalism, or a car hitting the pole, we work with your city to find a solution."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who owns the data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your city does, outright. Every timestamp, image, and report from your crossings belongs to you. You can get a complete copy whenever you ask, keep all of it if you ever stop using InterFact, and use it however you want."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who can see the camera images?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only your city's authorized staff. Images are never sold and never made public."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does InterFact identify people or license plates?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. There is no license plate recognition, no facial recognition, and no tracking of people or vehicles. The cameras answer one question: is a train blocking the crossing?"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work at night and in bad weather?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Infrared night vision covers the dark hours, and the cameras keep detecting trains through snow, rain, and direct sun glare."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly does InterFact detect a blocked crossing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In under 30 seconds on average. The live map, alerts, and connected systems update as soon as a crossing blocks or clears."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can InterFact connect to the systems we already use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Crossing status can flow into ArcGIS for first responders and into any webpage or app through our status dashboard. Waze integration is coming soon. Need your data in another format? We provide it as part of your contract, at no extra fee. If a request would mean very large data volumes, we'll tell you up front and work out the best solution together."
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="icon" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +192,7 @@
         <a href="#data-privacy">Data &amp; Privacy</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#results">Results</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact" class="nav-cta">Request Demo</a>
       </div>
       <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
@@ -102,6 +209,7 @@
     <a href="#data-privacy">Data &amp; Privacy</a>
     <a href="#how-it-works">How It Works</a>
     <a href="#results">Results</a>
+    <a href="#faq">FAQ</a>
     <a href="#contact">Request Demo</a>
   </div>
 
@@ -385,8 +493,8 @@
             <img src="images/waze.png" alt="InterFact crossing alerts in the Waze Partner Hub for the City of Plymouth, Michigan" width="651" height="430" loading="lazy">
           </div>
           <div class="feature-card-body">
-            <h3>Waze Integration</h3>
-            <p>Blocked crossings show up in Waze, so drivers route around a stopped train before they reach it.</p>
+            <h3>Waze Integration <span class="soon-tag">Coming soon</span></h3>
+            <p>Blocked crossings will show up in Waze, so drivers can route around a stopped train before they reach it.</p>
           </div>
         </div>
 	  </div>
@@ -412,13 +520,13 @@
           <div class="pledge-icon" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
           </div>
-          <h3>Your City Owns the Data</h3>
-          <p>Every timestamp, image, and report InterFact collects at your crossings belongs to your city. No vendor lock-in, and no contract renewal standing between you and your own records.</p>
+          <h3>Your City Owns the Data. Outright.</h3>
+          <p>Every timestamp, image, and report InterFact collects at your crossings belongs to your city. Not a license to view it, and not access that ends with the contract. No vendor lock-in.</p>
           <ul class="pledge-list">
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Full ownership of crossing data and images</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Full ownership of crossing data and images, not just access</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>A complete copy whenever you ask for it</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Keep everything if you ever stop using InterFact</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Use it for grants, planning, or talks with the railroad</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Keep all of it if you ever stop using InterFact</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Use it however you want: grants, planning, or talks with the railroad</li>
           </ul>
         </div>
         <div class="pledge fade-up">
@@ -431,7 +539,7 @@
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>No license plate recognition (ALPR)</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>No facial recognition</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>No tracking of people or vehicles</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Built for train detection only</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Images seen only by authorized city staff, never sold or published</li>
           </ul>
         </div>
       </div>
@@ -633,6 +741,74 @@
       </div>
     </div>
   </section>
+
+  <!-- Divider -->
+  <div class="stripe-accent" aria-hidden="true"></div>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-bg">
+    <div class="container">
+      <div style="text-align: center;">
+        <p class="eyebrow fade-up" style="justify-content: center;">FAQ</p>
+        <h2 class="section-heading fade-up">Questions Cities Ask Us</h2>
+        <p class="section-subtext fade-up" style="margin-left: auto; margin-right: auto;">Straight answers about permission, ownership, privacy, and how InterFact works.</p>
+      </div>
+
+      <div class="faq-list fade-up">
+        <details class="faq-item">
+          <summary>Why not just get this information from the railroad?</summary>
+          <p>Railroads generally don&rsquo;t share train schedules or blockage records with the public. InterFact gives your city its own independent, timestamped record of what actually happens at your crossings.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does InterFact need the railroad&rsquo;s permission?</summary>
+          <p>No. We install on the city&rsquo;s right-of-way, not on railroad property, so no railroad permission is needed. InterFact never connects to railroad signals, gates, or any other railroad equipment. The camera simply watches the crossing.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is InterFact a railroad safety system?</summary>
+          <p>No. It doesn&rsquo;t control trains, gates, or signals, and it doesn&rsquo;t replace them. It watches the crossing and reports whether it is blocked or clear.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does the crossing need gates, lights, or power?</summary>
+          <p>No. The cameras are solar-powered and work at any crossing: gated, lit, or unmarked. No city power or wiring is needed.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long does installation take?</summary>
+          <p>Days, not months. Start with a single crossing and add more as your city needs them.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Who owns and maintains the cameras?</summary>
+          <p>We do. InterFact owns, installs, and maintains every camera, so your city never has to buy or service hardware. In rare cases such as theft, vandalism, or a car hitting the pole, we work with your city to find a solution.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Who owns the data?</summary>
+          <p>Your city does, outright. Every timestamp, image, and report from your crossings belongs to you. You can get a complete copy whenever you ask, keep all of it if you ever stop using InterFact, and use it however you want.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Who can see the camera images?</summary>
+          <p>Only your city&rsquo;s authorized staff. Images are never sold and never made public.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does InterFact identify people or license plates?</summary>
+          <p>No. There is no license plate recognition, no facial recognition, and no tracking of people or vehicles. The cameras answer one question: is a train blocking the crossing?</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work at night and in bad weather?</summary>
+          <p>Yes. Infrared night vision covers the dark hours, and the cameras keep detecting trains through snow, rain, and direct sun glare. <a href="#field-proven">See the photos</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How quickly does InterFact detect a blocked crossing?</summary>
+          <p>In under 30 seconds on average. The live map, alerts, and connected systems update as soon as a crossing blocks or clears.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can InterFact connect to the systems we already use?</summary>
+          <p>Yes. Crossing status can flow into ArcGIS for first responders and into any webpage or app through our status dashboard. Waze integration is coming soon. Need your data in another format? We provide it as part of your contract, at no extra fee. If a request would mean very large data volumes, we'll tell you up front and work out the best solution together.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="stripe-accent" aria-hidden="true"></div>
 
   <!-- CTA + Contact -->
   <section id="contact" class="cta-section alt-bg">
