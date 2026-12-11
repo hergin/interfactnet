@@ -838,6 +838,7 @@ section.grid-bg {
 .pledge-list {
   list-style: none;
   display: grid;
+  align-content: start;
   gap: 12px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
