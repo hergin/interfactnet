@@ -85,8 +85,8 @@ ul { list-style: none; }
 /* --- Scroll Animations --- */
 .fade-up {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(20px);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
 }
 .fade-up.visible {
   opacity: 1;
@@ -736,6 +736,101 @@ section.grid-bg {
   font-size: 0.85rem;
   color: var(--text-secondary);
 }
+/* City dashboard showcase (Results). Column widths follow the two
+   screenshots' widths (830 and 1506 px, same height) so they line up. */
+.city-dash {
+  display: grid;
+  /* 56px = 20px gap + 2 x (16px padding + 2px border); 0.3553 = 830 / (830 + 1506) */
+  grid-template-columns: calc((100% - 56px) * 0.3553 + 18px) 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 64px;
+}
+.city-dash-shot {
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+}
+.city-dash-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+.city-dash-shot figcaption {
+  padding: 12px 6px 4px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.city-dash-shot figcaption strong {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  margin-right: 8px;
+}
+/* --- Screenshot popup --- */
+.city-dash-shot a {
+  display: block;
+  cursor: zoom-in;
+}
+.lightbox {
+  margin: auto; /* the global reset removes the dialog's own centering */
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 96vw;
+  max-height: 92vh;
+  overflow: visible;
+}
+/* Fade the dialog and zoom only the image: a transform on the dialog itself would
+   pin the fixed close button to the image until the animation ended */
+.lightbox[open] { animation: lightbox-fade 0.2s ease; }
+.lightbox[open] img { animation: lightbox-zoom 0.2s ease; }
+.lightbox::backdrop {
+  background: rgba(5, 6, 8, 0.86);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 96vw;
+  max-height: 92vh;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+.lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(20, 24, 32, 0.92);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+.lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
+html.lightbox-open { overflow: hidden; }
+@keyframes lightbox-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lightbox-zoom {
+  from { transform: scale(0.97); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open], .lightbox[open] img { animation: none; }
+}
 .dashboard-frame {
   background: var(--bg-surface);
   border: 1px solid var(--border);
@@ -1377,6 +1472,7 @@ section.grid-bg {
   .feature-grid { grid-template-columns: 1fr 1fr; }
   .stats-counters { grid-template-columns: repeat(2, 1fr); }
   .dashboard-grid { grid-template-columns: 1fr; }
+  .city-dash { grid-template-columns: 1fr; max-width: 860px; margin-left: auto; margin-right: auto; }
 }
 
 /* Seven nav links plus the CTA no longer fit comfortably beside the logo below ~1000px */

@@ -4,25 +4,28 @@
   'use strict';
 
   // --- Scroll-triggered fade-in ---
+  // Starts a little before an element scrolls into view. Elements that arrive
+  // together get a short stagger (60ms apart, at most 240ms), so fast scrolling
+  // never leaves content waiting. The delay is cleared afterwards so it doesn't
+  // slow down hover effects.
   var faders = document.querySelectorAll('.fade-up');
   var fadeObserver = new IntersectionObserver(
     function (entries) {
+      var shown = 0;
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          fadeObserver.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var delay = Math.min(shown, 4) * 60;
+        shown++;
+        el.style.transitionDelay = delay + 'ms';
+        el.classList.add('visible');
+        fadeObserver.unobserve(el);
+        setTimeout(function () { el.style.transitionDelay = ''; }, delay + 500);
       });
     },
-    { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0, rootMargin: '0px 0px 10% 0px' }
   );
   faders.forEach(function (el) {
-    var section = el.closest('section, .hero');
-    var siblings = section
-      ? Array.from(section.querySelectorAll('.fade-up'))
-      : [];
-    var index = siblings.indexOf(el);
-    el.style.transitionDelay = index >= 0 ? index * 100 + 'ms' : '0ms';
     fadeObserver.observe(el);
   });
 
@@ -201,5 +204,33 @@
       setStep(0);
       oxie.focus();
     }
+  });
+})();
+
+/* Screenshot popup: links marked data-lightbox open their image in a dialog
+   instead of a new tab. Clicking outside the image, the close button, or Esc closes it. */
+(function () {
+  'use strict';
+  var dialog = document.getElementById('lightbox');
+  if (!dialog || typeof dialog.showModal !== 'function') return; // old browsers keep the new-tab link
+  var img = dialog.querySelector('img');
+
+  document.querySelectorAll('a[data-lightbox]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return; // let modified clicks open a tab
+      e.preventDefault();
+      var thumb = link.querySelector('img');
+      img.src = link.href;
+      img.alt = thumb ? thumb.alt : '';
+      dialog.showModal();
+      document.documentElement.classList.add('lightbox-open');
+    });
+  });
+
+  dialog.addEventListener('click', function (e) {
+    if (e.target !== img) dialog.close();
+  });
+  dialog.addEventListener('close', function () {
+    document.documentElement.classList.remove('lightbox-open');
   });
 })();
