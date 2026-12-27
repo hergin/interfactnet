@@ -207,13 +207,14 @@
   });
 })();
 
-/* Screenshot popup: links marked data-lightbox open their image in a dialog
+/* Picture popup: links marked data-lightbox open their image in a dialog
    instead of a new tab. Clicking outside the image, the close button, or Esc closes it. */
 (function () {
   'use strict';
   var dialog = document.getElementById('lightbox');
   if (!dialog || typeof dialog.showModal !== 'function') return; // old browsers keep the new-tab link
   var img = dialog.querySelector('img');
+  var caption = dialog.querySelector('.lightbox-caption');
 
   document.querySelectorAll('a[data-lightbox]').forEach(function (link) {
     link.addEventListener('click', function (e) {
@@ -222,6 +223,11 @@
       var thumb = link.querySelector('img');
       img.src = link.href;
       img.alt = thumb ? thumb.alt : '';
+      var figcaption = link.closest('figure') && link.closest('figure').querySelector('figcaption');
+      caption.textContent = figcaption
+        ? Array.prototype.map.call(figcaption.childNodes, function (node) { return node.textContent.trim(); })
+            .filter(Boolean).join(' \u00b7 ')
+        : '';
       dialog.showModal();
       document.documentElement.classList.add('lightbox-open');
     });

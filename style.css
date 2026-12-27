@@ -771,7 +771,7 @@ section.grid-bg {
   margin-right: 8px;
 }
 /* --- Screenshot popup --- */
-.city-dash-shot a {
+a[data-lightbox] {
   display: block;
   cursor: zoom-in;
 }
@@ -798,10 +798,18 @@ section.grid-bg {
   width: auto;
   height: auto;
   max-width: 96vw;
-  max-height: 92vh;
+  max-height: 86vh;
   border-radius: var(--radius-sm);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
 }
+.lightbox-caption {
+  margin-top: 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.lightbox-caption:empty { display: none; }
 .lightbox-close {
   position: fixed;
   top: 16px;
